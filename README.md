@@ -1,2 +1,2 @@
-# CPU-S-re-Zamanlay-c-Sim-lasyonu
+# CPU-Sure-Zamanlayic-Simulasyonu
 C dili ile CPU Süreç Zamanlayıcı Simülasyonu
