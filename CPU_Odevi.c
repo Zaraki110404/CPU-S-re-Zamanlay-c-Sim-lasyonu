@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-/* Grup Uyesi 1: Gantt blogunu yazar, sayaclari tutar veya sifirlar. */
+/*  Gantt blogunu yazar, sayaclari tutar veya sifirlar. */
 void gantt(int p, int bas, int son, int *baglam) {
     static int blok = 0;
     static int onceki = 0;
@@ -20,7 +20,7 @@ void gantt(int p, int bas, int son, int *baglam) {
     blok++;
 }
 
-/* Grup Uyesi 1: Bitmemis sureclerin en erken gelis zamanina ilerler. */
+/*  Bitmemis sureclerin en erken gelis zamanina ilerler. */
 void bosta(int n, int gelis[], int kalan[], int *saat, int *baglam) {
     int i, erken = -1;
     for (i = 0; i < n; i++) {
@@ -31,7 +31,7 @@ void bosta(int n, int gelis[], int kalan[], int *saat, int *baglam) {
     *saat = erken;
 }
 
-/* Grup Uyesi 2: Her algoritma icin calisma verilerini sifirlar. */
+/* Her algoritma icin calisma verilerini sifirlar. */
 void sifirla(int n, int cpu[], int kalan[], int bitis[], int *baglam) {
     int i;
     for (i = 0; i < n; i++) {
@@ -41,7 +41,7 @@ void sifirla(int n, int cpu[], int kalan[], int bitis[], int *baglam) {
     gantt(-1, 0, 0, baglam);
 }
 
-/* Grup Uyesi 1: FCFS ile surecleri gelis ve numara sirasinda bitirir. */
+/*  FCFS ile surecleri gelis ve numara sirasinda bitirir. */
 void fcfs(int n, int gelis[], int kalan[], int bitis[], int *baglam) {
     int saat = 0, tamam = 0, i, sec;
     while (tamam < n) {
@@ -59,7 +59,7 @@ void fcfs(int n, int gelis[], int kalan[], int bitis[], int *baglam) {
     }
 }
 
-/* Grup Uyesi 2: Kesintisiz SJF ile hazir en kisa sureci bitirir. */
+/*  Kesintisiz SJF ile hazir en kisa sureci bitirir. */
 void sjf(int n, int gelis[], int kalan[], int bitis[], int *baglam) {
     int saat = 0, tamam = 0, i, sec;
     while (tamam < n) {
@@ -82,7 +82,7 @@ void sjf(int n, int gelis[], int kalan[], int bitis[], int *baglam) {
     }
 }
 
-/* Grup Uyesi 3: Tur tabanli Round Robin zamanlamasini yapar. */
+/*  Tur tabanli Round Robin zamanlamasini yapar. */
 void round_robin(int n, int gelis[], int kalan[], int bitis[],
                  int zaman_dilimi, int *baglam) {
     int saat = 0, tamam = 0, i, sure, calisti;
@@ -106,7 +106,7 @@ void round_robin(int n, int gelis[], int kalan[], int bitis[],
     }
 }
 
-/* Grup Uyesi 3: Sonuc tablosunu yazar ve iki ortalamayi adresle verir. */
+/*  Sonuc tablosunu yazar ve iki ortalamayi adresle verir. */
 void ortalamalar(int n, int gelis[], int cpu[], int bitis[],
                  double *ort_bekleme, double *ort_donus) {
     int i, donus, bekleme;
@@ -124,7 +124,7 @@ void ortalamalar(int n, int gelis[], int cpu[], int bitis[],
     *ort_donus = toplam_d / n;
 }
 
-/* Grup Uyesi 3: Algoritmanin sonuc tablosunu ve ozetini yazdirir. */
+/*  Algoritmanin sonuc tablosunu ve ozetini yazdirir. */
 void sonuc(int n, int gelis[], int cpu[], int bitis[], int baglam,
            double *ort_bekleme) {
     double ort_donus;
@@ -134,7 +134,7 @@ void sonuc(int n, int gelis[], int cpu[], int bitis[], int baglam,
     printf("Baglam degisimi: %d\n", baglam);
 }
 
-/* Tum grup uyeleri: Ortalamalari karsilastirir ve ilk en dusugu secer. */
+/*  Ortalamalari karsilastirir ve ilk en dusugu secer. */
 void karsilastir(double f, double s, double r) {
     printf("\nFCFS: %.2f | SJF: %.2f | Round Robin: %.2f\n", f, s, r);
     if (f <= s && f <= r) printf("En dusuk: FCFS\n");
@@ -142,7 +142,7 @@ void karsilastir(double f, double s, double r) {
     else printf("En dusuk: Round Robin\n");
 }
 
-/* Tum grup uyeleri: Girdileri bir kez alir ve uc algoritmayi calistirir. */
+/*  Girdileri bir kez alir ve uc algoritmayi calistirir. */
 int main(void) {
     int n, i, zaman_dilimi, baglam;
     double f, s, r;
