@@ -31,7 +31,7 @@ void bosta(int n, int gelis[], int kalan[], int *saat, int *baglam) {
     *saat = erken;
 }
 
-/* Her algoritma icin calisma verilerini sifirlar. */
+/*Her algoritma icin calisma verilerini sifirlar. */
 void sifirla(int n, int cpu[], int kalan[], int bitis[], int *baglam) {
     int i;
     for (i = 0; i < n; i++) {
@@ -41,7 +41,7 @@ void sifirla(int n, int cpu[], int kalan[], int bitis[], int *baglam) {
     gantt(-1, 0, 0, baglam);
 }
 
-/*  FCFS ile surecleri gelis ve numara sirasinda bitirir. */
+/* FCFS ile surecleri gelis ve numara sirasinda bitirir. */
 void fcfs(int n, int gelis[], int kalan[], int bitis[], int *baglam) {
     int saat = 0, tamam = 0, i, sec;
     while (tamam < n) {
@@ -59,7 +59,7 @@ void fcfs(int n, int gelis[], int kalan[], int bitis[], int *baglam) {
     }
 }
 
-/*  Kesintisiz SJF ile hazir en kisa sureci bitirir. */
+/* Kesintisiz SJF ile hazir en kisa sureci bitirir. */
 void sjf(int n, int gelis[], int kalan[], int bitis[], int *baglam) {
     int saat = 0, tamam = 0, i, sec;
     while (tamam < n) {
@@ -173,4 +173,4 @@ int main(void) {
     sonuc(n, gelis, cpu, bitis, baglam, &r);
     karsilastir(f, s, r);
     return 0;
-}
+} 
